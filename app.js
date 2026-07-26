@@ -122,6 +122,7 @@
     const scoreWrongEl = document.getElementById('score-wrong');
     const modeRadios = document.querySelectorAll('input[name="type-count-mode"]');
     const excludeBtn = document.getElementById('exclude-btn');
+    const invertBtn = document.getElementById('invert-btn');
 
     let currentQuestion = null;
     let selectedTypes = new Set();
@@ -166,6 +167,22 @@
       }
     }
 
+    function invertSelection() {
+      if (answered) {
+        return;
+      }
+      Array.from(typeGridEl.children).forEach((btn) => {
+        const type = btn.dataset.type;
+        if (selectedTypes.has(type)) {
+          selectedTypes.delete(type);
+          btn.classList.remove('selected');
+        } else {
+          selectedTypes.add(type);
+          btn.classList.add('selected');
+        }
+      });
+    }
+
     function resetQuestionUI() {
       selectedTypes = new Set();
       answered = false;
@@ -188,6 +205,7 @@
       });
 
       answerBtn.classList.remove('hidden');
+      invertBtn.classList.remove('hidden');
       nextBtn.classList.add('hidden');
       retryBtn.classList.add('hidden');
       resultArea.classList.add('hidden');
@@ -261,6 +279,7 @@
       });
 
       answerBtn.classList.add('hidden');
+      invertBtn.classList.add('hidden');
       nextBtn.classList.remove('hidden');
       retryBtn.classList.remove('hidden');
       resultArea.classList.remove('hidden');
@@ -270,6 +289,7 @@
     nextBtn.addEventListener('click', renderQuestion);
     retryBtn.addEventListener('click', retryQuestion);
     excludeBtn.addEventListener('click', excludeCurrentQuestion);
+    invertBtn.addEventListener('click', invertSelection);
     modeRadios.forEach((radio) => {
       radio.addEventListener('change', () => {
         if (radio.checked) {
