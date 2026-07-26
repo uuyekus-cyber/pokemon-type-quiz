@@ -80,12 +80,14 @@ main {
   font-size: 0.85rem;
   line-height: 1.2;
   cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .type-multiplier {
   font-size: 0.72rem;
   font-weight: 700;
   color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .type-multiplier:empty {
@@ -180,10 +182,6 @@ main {
 
 .result-list li.was-selected {
   text-decoration: underline;
-}
-
-[data-type] {
-  background: var(--color-ノーマル);
 }
 
 .type-badge[data-type="ノーマル"] { background: var(--color-ノーマル); }
