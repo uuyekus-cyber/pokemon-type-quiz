@@ -99,6 +99,7 @@
     const resultText = document.getElementById('result-text');
     const resultList = document.getElementById('result-list');
     const nextBtn = document.getElementById('next-btn');
+    const retryBtn = document.getElementById('retry-btn');
     const scoreCorrectEl = document.getElementById('score-correct');
     const scoreWrongEl = document.getElementById('score-wrong');
     const modeRadios = document.querySelectorAll('input[name="type-count-mode"]');
@@ -145,9 +146,7 @@
       }
     }
 
-    function renderQuestion() {
-      const forcedTypeCount = typeCountMode === 'random' ? undefined : Number(typeCountMode);
-      currentQuestion = generateQuestion(Math.random, forcedTypeCount);
+    function resetQuestionUI() {
       selectedTypes = new Set();
       answered = false;
 
@@ -170,7 +169,18 @@
 
       answerBtn.classList.remove('hidden');
       nextBtn.classList.add('hidden');
+      retryBtn.classList.add('hidden');
       resultArea.classList.add('hidden');
+    }
+
+    function renderQuestion() {
+      const forcedTypeCount = typeCountMode === 'random' ? undefined : Number(typeCountMode);
+      currentQuestion = generateQuestion(Math.random, forcedTypeCount);
+      resetQuestionUI();
+    }
+
+    function retryQuestion() {
+      resetQuestionUI();
     }
 
     function onAnswerClick() {
@@ -227,11 +237,13 @@
 
       answerBtn.classList.add('hidden');
       nextBtn.classList.remove('hidden');
+      retryBtn.classList.remove('hidden');
       resultArea.classList.remove('hidden');
     }
 
     answerBtn.addEventListener('click', onAnswerClick);
     nextBtn.addEventListener('click', renderQuestion);
+    retryBtn.addEventListener('click', retryQuestion);
     modeRadios.forEach((radio) => {
       radio.addEventListener('change', () => {
         if (radio.checked) {
