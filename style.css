@@ -181,6 +181,14 @@ main {
   text-align: center;
 }
 
+.result-text.is-correct {
+  color: #e74c3c;
+}
+
+.result-text.is-wrong {
+  color: #2980b9;
+}
+
 .result-list {
   list-style: none;
   padding: 0;

@@ -191,6 +191,8 @@
       }
 
       resultText.textContent = isCorrect ? '正解!' : '不正解';
+      resultText.classList.toggle('is-correct', isCorrect);
+      resultText.classList.toggle('is-wrong', !isCorrect);
       resultList.innerHTML = '';
       TYPES.forEach((type) => {
         const li = document.createElement('li');
