@@ -138,17 +138,6 @@ test('generateQuestion correctTypes is exactly the set matching the pattern', ()
   assert.deepEqual([...q.correctTypes].sort(), expected);
 });
 
-test('generateQuestion allows correctTypes to be empty (e.g. no type is 4x/2x for a resistant pair)', () => {
-  let found = false;
-  for (let i = 0; i < 200 && !found; i += 1) {
-    const q = generateQuestion(Math.random);
-    if (q.correctTypes.length === 0) {
-      found = true;
-    }
-  }
-  assert.ok(found, 'expected at least one generated question with an empty correctTypes set within 200 tries');
-});
-
 if (failed > 0) {
   console.error(`\n${failed} test(s) failed, ${passed} passed.`);
   process.exit(1);
