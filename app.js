@@ -61,12 +61,11 @@
     return result;
   }
 
-  function generateQuestion(rand, forcedTypeCount) {
-    const random = rand || Math.random;
-    const typeCount = forcedTypeCount || (random() < 0.5 ? 1 : 2);
-    const defendTypes = shuffle(TYPES, random).slice(0, typeCount);
-    const pattern = PATTERNS[Math.floor(random() * PATTERNS.length)];
+  function questionKey(defendTypes, pattern) {
+    return `${[...defendTypes].sort().join('+')}|${pattern.id}`;
+  }
 
+  function buildQuestion(defendTypes, pattern) {
     const multiplierMap = {};
     TYPES.forEach((type) => {
       multiplierMap[type] = getMultiplier(type, defendTypes);
@@ -74,7 +73,26 @@
 
     const correctTypes = TYPES.filter((type) => pattern.matches(multiplierMap[type]));
 
-    return { defendTypes, pattern, multiplierMap, correctTypes };
+    return { defendTypes, pattern, multiplierMap, correctTypes, key: questionKey(defendTypes, pattern) };
+  }
+
+  function generateQuestion(rand, forcedTypeCount, excludedKeys) {
+    const random = rand || Math.random;
+    const excluded = excludedKeys || new Set();
+    const maxAttempts = 500;
+
+    let candidate = null;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      const typeCount = forcedTypeCount || (random() < 0.5 ? 1 : 2);
+      const defendTypes = shuffle(TYPES, random).slice(0, typeCount);
+      const pattern = PATTERNS[Math.floor(random() * PATTERNS.length)];
+      candidate = buildQuestion(defendTypes, pattern);
+      if (!excluded.has(candidate.key)) {
+        return candidate;
+      }
+    }
+
+    return candidate;
   }
 
   function checkAnswer(selectedTypes, correctTypes) {
@@ -103,6 +121,7 @@
     const scoreCorrectEl = document.getElementById('score-correct');
     const scoreWrongEl = document.getElementById('score-wrong');
     const modeRadios = document.querySelectorAll('input[name="type-count-mode"]');
+    const excludeBtn = document.getElementById('exclude-btn');
 
     let currentQuestion = null;
     let selectedTypes = new Set();
@@ -110,6 +129,7 @@
     let correctCount = 0;
     let wrongCount = 0;
     let typeCountMode = 'random';
+    const excludedKeys = new Set();
 
     function renderTypeGrid() {
       typeGridEl.innerHTML = '';
@@ -175,12 +195,17 @@
 
     function renderQuestion() {
       const forcedTypeCount = typeCountMode === 'random' ? undefined : Number(typeCountMode);
-      currentQuestion = generateQuestion(Math.random, forcedTypeCount);
+      currentQuestion = generateQuestion(Math.random, forcedTypeCount, excludedKeys);
       resetQuestionUI();
     }
 
     function retryQuestion() {
       resetQuestionUI();
+    }
+
+    function excludeCurrentQuestion() {
+      excludedKeys.add(currentQuestion.key);
+      renderQuestion();
     }
 
     function onAnswerClick() {
@@ -244,6 +269,7 @@
     answerBtn.addEventListener('click', onAnswerClick);
     nextBtn.addEventListener('click', renderQuestion);
     retryBtn.addEventListener('click', retryQuestion);
+    excludeBtn.addEventListener('click', excludeCurrentQuestion);
     modeRadios.forEach((radio) => {
       radio.addEventListener('change', () => {
         if (radio.checked) {

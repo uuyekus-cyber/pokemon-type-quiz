@@ -81,6 +81,21 @@ main {
   font-weight: bold;
 }
 
+.exclude-btn {
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  border: 1px solid #999;
+  background: #fff;
+  color: #555;
+  cursor: pointer;
+}
+
+.exclude-btn:hover {
+  background: #eee;
+}
+
 .type-badge {
   display: flex;
   flex-direction: column;

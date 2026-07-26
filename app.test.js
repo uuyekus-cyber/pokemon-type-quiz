@@ -132,6 +132,38 @@ test('generateQuestion forces 2 defend types when forcedTypeCount is 2, ignoring
   assert.notEqual(q.defendTypes[0], q.defendTypes[1]);
 });
 
+test('generateQuestion returns a key formatted as sorted-defendTypes|patternId', () => {
+  const q = generateQuestion(makeRand(0.9), 2);
+  const expectedKey = `${[...q.defendTypes].sort().join('+')}|${q.pattern.id}`;
+  assert.equal(q.key, expectedKey);
+});
+
+test('generateQuestion avoids a key in excludedKeys when an allowed alternative exists', () => {
+  const excluded = new Set();
+  TYPES.forEach((type) => {
+    PATTERNS.forEach((pattern) => {
+      excluded.add(`${type}|${pattern.id}`);
+    });
+  });
+  excluded.delete('ノーマル|super');
+
+  const q = generateQuestion(Math.random, 1, excluded);
+  assert.equal(q.key, 'ノーマル|super');
+});
+
+test('generateQuestion falls back to returning a question even if excludedKeys covers every possibility (no infinite loop)', () => {
+  const excluded = new Set();
+  TYPES.forEach((type) => {
+    PATTERNS.forEach((pattern) => {
+      excluded.add(`${type}|${pattern.id}`);
+    });
+  });
+
+  const q = generateQuestion(Math.random, 1, excluded);
+  assert.equal(q.defendTypes.length, 1);
+  assert.ok(TYPES.includes(q.defendTypes[0]));
+});
+
 test('generateQuestion picks a pattern from PATTERNS', () => {
   const q = generateQuestion(Math.random);
   assert.ok(PATTERNS.includes(q.pattern));
