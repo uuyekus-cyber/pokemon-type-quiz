@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>タイプ相性クイズ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="score-bar">
+    <span>正解: <span id="score-correct">0</span></span>
+    <span>不正解: <span id="score-wrong">0</span></span>
+  </header>
+
+  <main>
+    <section class="question-area">
+      <div id="defend-types" class="defend-types"></div>
+      <p id="question-text" class="question-text"></p>
+    </section>
+
+    <section id="type-grid" class="type-grid"></section>
+
+    <section class="controls">
+      <button id="answer-btn" type="button">答える</button>
+      <button id="next-btn" type="button" class="hidden">次へ</button>
+    </section>
+
+    <section id="result-area" class="result-area hidden">
+      <p id="result-text" class="result-text"></p>
+      <ul id="result-list" class="result-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

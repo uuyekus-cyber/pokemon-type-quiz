@@ -89,4 +89,42 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { TYPES, TYPE_CHART, getMultiplier, PATTERNS, shuffle, generateQuestion, checkAnswer };
   }
+
+  if (typeof document !== 'undefined') {
+    const typeGridEl = document.getElementById('type-grid');
+    const defendTypesEl = document.getElementById('defend-types');
+    const questionTextEl = document.getElementById('question-text');
+
+    let currentQuestion = null;
+
+    function renderTypeGrid() {
+      typeGridEl.innerHTML = '';
+      TYPES.forEach((type) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'type-badge';
+        btn.dataset.type = type;
+        btn.textContent = type;
+        typeGridEl.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      currentQuestion = generateQuestion(Math.random);
+
+      defendTypesEl.innerHTML = '';
+      currentQuestion.defendTypes.forEach((type) => {
+        const span = document.createElement('span');
+        span.className = 'type-badge';
+        span.dataset.type = type;
+        span.textContent = type;
+        defendTypesEl.appendChild(span);
+      });
+
+      questionTextEl.textContent = currentQuestion.pattern.text;
+    }
+
+    renderTypeGrid();
+    renderQuestion();
+  }
 })();
