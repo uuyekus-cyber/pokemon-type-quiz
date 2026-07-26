@@ -1,22 +1,22 @@
 :root {
-  --color-ノーマル: #A8A878;
-  --color-ほのお: #F08030;
-  --color-みず: #6890F0;
-  --color-でんき: #F8D030;
-  --color-くさ: #78C850;
-  --color-こおり: #98D8D8;
-  --color-かくとう: #C03028;
-  --color-どく: #A040A0;
-  --color-じめん: #E0C068;
-  --color-ひこう: #A890F0;
-  --color-エスパー: #F85888;
-  --color-むし: #A8B820;
-  --color-いわ: #B8A038;
-  --color-ゴースト: #705898;
-  --color-ドラゴン: #7038F8;
-  --color-あく: #705848;
-  --color-はがね: #B8B8D0;
-  --color-フェアリー: #EE99AC;
+  --color-ノーマル: #9AA3B0;
+  --color-ほのお: #FF7F3F;
+  --color-みず: #4FA8F5;
+  --color-でんき: #F6B93B;
+  --color-くさ: #4CC26B;
+  --color-こおり: #4FD1D9;
+  --color-かくとう: #E8433D;
+  --color-どく: #B24FD6;
+  --color-じめん: #D9A441;
+  --color-ひこう: #8B9EF2;
+  --color-エスパー: #FF6E96;
+  --color-むし: #9BC02E;
+  --color-いわ: #BFA23E;
+  --color-ゴースト: #8E6FCE;
+  --color-ドラゴン: #7B4CFF;
+  --color-あく: #6E5B4E;
+  --color-はがね: #5FA8B8;
+  --color-フェアリー: #F48FE0;
 }
 
 * {
@@ -67,14 +67,29 @@ main {
 }
 
 .type-badge {
-  display: inline-block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
   padding: 0.5rem 0.75rem;
   border-radius: 999px;
   border: none;
   color: #fff;
   font-weight: bold;
   font-size: 0.85rem;
+  line-height: 1.2;
   cursor: pointer;
+}
+
+.type-multiplier {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.type-multiplier:empty {
+  display: none;
 }
 
 .type-grid {
@@ -97,7 +112,9 @@ main {
 }
 
 .type-grid .type-badge {
-  opacity: 0.55;
+  opacity: 0.9;
+  border-radius: 16px;
+  min-height: 3.4rem;
 }
 
 .type-grid .type-badge.selected {
@@ -172,12 +189,12 @@ main {
 .type-badge[data-type="ノーマル"] { background: var(--color-ノーマル); }
 .type-badge[data-type="ほのお"] { background: var(--color-ほのお); }
 .type-badge[data-type="みず"] { background: var(--color-みず); }
-.type-badge[data-type="でんき"] { background: var(--color-でんき); color: #222; }
+.type-badge[data-type="でんき"] { background: var(--color-でんき); }
 .type-badge[data-type="くさ"] { background: var(--color-くさ); }
-.type-badge[data-type="こおり"] { background: var(--color-こおり); color: #222; }
+.type-badge[data-type="こおり"] { background: var(--color-こおり); }
 .type-badge[data-type="かくとう"] { background: var(--color-かくとう); }
 .type-badge[data-type="どく"] { background: var(--color-どく); }
-.type-badge[data-type="じめん"] { background: var(--color-じめん); color: #222; }
+.type-badge[data-type="じめん"] { background: var(--color-じめん); }
 .type-badge[data-type="ひこう"] { background: var(--color-ひこう); }
 .type-badge[data-type="エスパー"] { background: var(--color-エスパー); }
 .type-badge[data-type="むし"] { background: var(--color-むし); }
@@ -185,5 +202,5 @@ main {
 .type-badge[data-type="ゴースト"] { background: var(--color-ゴースト); }
 .type-badge[data-type="ドラゴン"] { background: var(--color-ドラゴン); }
 .type-badge[data-type="あく"] { background: var(--color-あく); }
-.type-badge[data-type="はがね"] { background: var(--color-はがね); color: #222; }
-.type-badge[data-type="フェアリー"] { background: var(--color-フェアリー); color: #222; }
+.type-badge[data-type="はがね"] { background: var(--color-はがね); }
+.type-badge[data-type="フェアリー"] { background: var(--color-フェアリー); }

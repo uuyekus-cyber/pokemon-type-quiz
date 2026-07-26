@@ -115,7 +115,16 @@
         btn.type = 'button';
         btn.className = 'type-badge';
         btn.dataset.type = type;
-        btn.textContent = type;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'type-name';
+        nameSpan.textContent = type;
+
+        const multiplierSpan = document.createElement('span');
+        multiplierSpan.className = 'type-multiplier';
+
+        btn.appendChild(nameSpan);
+        btn.appendChild(multiplierSpan);
         btn.addEventListener('click', () => onTypeClick(type, btn));
         typeGridEl.appendChild(btn);
       });
@@ -153,6 +162,7 @@
       Array.from(typeGridEl.children).forEach((btn) => {
         btn.classList.remove('selected', 'correct', 'incorrect');
         btn.disabled = false;
+        btn.querySelector('.type-multiplier').textContent = '';
       });
 
       answerBtn.classList.remove('hidden');
@@ -195,6 +205,8 @@
       Array.from(typeGridEl.children).forEach((btn) => {
         btn.disabled = true;
         const type = btn.dataset.type;
+        const multiplier = currentQuestion.multiplierMap[type];
+        btn.querySelector('.type-multiplier').textContent = `${multiplier}倍`;
         if (currentQuestion.correctTypes.includes(type)) {
           btn.classList.add('correct');
         } else if (selectedTypes.has(type)) {
