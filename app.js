@@ -32,7 +32,52 @@
     return defendTypes.reduce((acc, defendType) => acc * TYPE_CHART[attackType][defendType], 1);
   }
 
+  const PATTERNS = [
+    {
+      id: 'super',
+      text: 'このタイプに効果バツグン(2倍)または効果ちょうバツグン(4倍)なのは?',
+      matches: (multiplier) => multiplier === 2 || multiplier === 4
+    },
+    {
+      id: 'normal',
+      text: 'このタイプに効果ふつう(1倍)なのは?',
+      matches: (multiplier) => multiplier === 1
+    },
+    {
+      id: 'notvery',
+      text: 'このタイプに効果いまひとつ(0.5倍)または効果ちょういまひとつ(0.25倍)または無効(0倍)なのは?',
+      matches: (multiplier) => multiplier === 0.5 || multiplier === 0.25 || multiplier === 0
+    }
+  ];
+
+  function shuffle(array, rand) {
+    const result = [...array];
+    for (let i = result.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rand() * (i + 1));
+      const tmp = result[i];
+      result[i] = result[j];
+      result[j] = tmp;
+    }
+    return result;
+  }
+
+  function generateQuestion(rand) {
+    const random = rand || Math.random;
+    const typeCount = random() < 0.5 ? 1 : 2;
+    const defendTypes = shuffle(TYPES, random).slice(0, typeCount);
+    const pattern = PATTERNS[Math.floor(random() * PATTERNS.length)];
+
+    const multiplierMap = {};
+    TYPES.forEach((type) => {
+      multiplierMap[type] = getMultiplier(type, defendTypes);
+    });
+
+    const correctTypes = TYPES.filter((type) => pattern.matches(multiplierMap[type]));
+
+    return { defendTypes, pattern, multiplierMap, correctTypes };
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { TYPES, TYPE_CHART, getMultiplier };
+    module.exports = { TYPES, TYPE_CHART, getMultiplier, PATTERNS, shuffle, generateQuestion };
   }
 })();
