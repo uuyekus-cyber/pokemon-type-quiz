@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { TYPES, TYPE_CHART, getMultiplier, PATTERNS, shuffle, generateQuestion } = require('./app.js');
+const { TYPES, TYPE_CHART, getMultiplier, PATTERNS, shuffle, generateQuestion, checkAnswer } = require('./app.js');
 
 let passed = 0;
 let failed = 0;
@@ -136,6 +136,26 @@ test('generateQuestion correctTypes is exactly the set matching the pattern', ()
   const q = generateQuestion(Math.random);
   const expected = TYPES.filter((t) => q.pattern.matches(q.multiplierMap[t])).sort();
   assert.deepEqual([...q.correctTypes].sort(), expected);
+});
+
+test('checkAnswer returns true for exact match regardless of order', () => {
+  assert.equal(checkAnswer(['みず', 'でんき'], ['でんき', 'みず']), true);
+});
+
+test('checkAnswer returns true when both sides are empty', () => {
+  assert.equal(checkAnswer([], []), true);
+});
+
+test('checkAnswer returns false when selected is missing a correct type', () => {
+  assert.equal(checkAnswer(['みず'], ['みず', 'でんき']), false);
+});
+
+test('checkAnswer returns false when selected has an extra type', () => {
+  assert.equal(checkAnswer(['みず', 'でんき', 'くさ'], ['みず', 'でんき']), false);
+});
+
+test('checkAnswer ignores duplicate entries in selected', () => {
+  assert.equal(checkAnswer(['みず', 'みず'], ['みず']), true);
 });
 
 if (failed > 0) {

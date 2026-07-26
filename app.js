@@ -77,7 +77,16 @@
     return { defendTypes, pattern, multiplierMap, correctTypes };
   }
 
+  function checkAnswer(selectedTypes, correctTypes) {
+    const selected = [...new Set(selectedTypes)].sort();
+    const correct = [...new Set(correctTypes)].sort();
+    if (selected.length !== correct.length) {
+      return false;
+    }
+    return selected.every((type, index) => type === correct[index]);
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { TYPES, TYPE_CHART, getMultiplier, PATTERNS, shuffle, generateQuestion };
+    module.exports = { TYPES, TYPE_CHART, getMultiplier, PATTERNS, shuffle, generateQuestion, checkAnswer };
   }
 })();
