@@ -94,8 +94,14 @@
     const typeGridEl = document.getElementById('type-grid');
     const defendTypesEl = document.getElementById('defend-types');
     const questionTextEl = document.getElementById('question-text');
+    const answerBtn = document.getElementById('answer-btn');
+    const resultArea = document.getElementById('result-area');
+    const resultText = document.getElementById('result-text');
+    const resultList = document.getElementById('result-list');
 
     let currentQuestion = null;
+    let selectedTypes = new Set();
+    let answered = false;
 
     function renderTypeGrid() {
       typeGridEl.innerHTML = '';
@@ -105,12 +111,28 @@
         btn.className = 'type-badge';
         btn.dataset.type = type;
         btn.textContent = type;
+        btn.addEventListener('click', () => onTypeClick(type, btn));
         typeGridEl.appendChild(btn);
       });
     }
 
+    function onTypeClick(type, btn) {
+      if (answered) {
+        return;
+      }
+      if (selectedTypes.has(type)) {
+        selectedTypes.delete(type);
+        btn.classList.remove('selected');
+      } else {
+        selectedTypes.add(type);
+        btn.classList.add('selected');
+      }
+    }
+
     function renderQuestion() {
       currentQuestion = generateQuestion(Math.random);
+      selectedTypes = new Set();
+      answered = false;
 
       defendTypesEl.innerHTML = '';
       currentQuestion.defendTypes.forEach((type) => {
@@ -122,7 +144,55 @@
       });
 
       questionTextEl.textContent = currentQuestion.pattern.text;
+
+      Array.from(typeGridEl.children).forEach((btn) => {
+        btn.classList.remove('selected', 'correct', 'incorrect');
+        btn.disabled = false;
+      });
+
+      answerBtn.classList.remove('hidden');
+      resultArea.classList.add('hidden');
     }
+
+    function onAnswerClick() {
+      if (answered) {
+        return;
+      }
+      answered = true;
+
+      const selected = Array.from(selectedTypes);
+      const isCorrect = checkAnswer(selected, currentQuestion.correctTypes);
+
+      resultText.textContent = isCorrect ? '正解!' : '不正解';
+      resultList.innerHTML = '';
+      TYPES.forEach((type) => {
+        const li = document.createElement('li');
+        const multiplier = currentQuestion.multiplierMap[type];
+        li.textContent = `${type}: ${multiplier}倍`;
+        if (currentQuestion.correctTypes.includes(type)) {
+          li.classList.add('is-correct-answer');
+        }
+        if (selectedTypes.has(type)) {
+          li.classList.add('was-selected');
+        }
+        resultList.appendChild(li);
+      });
+
+      Array.from(typeGridEl.children).forEach((btn) => {
+        btn.disabled = true;
+        const type = btn.dataset.type;
+        if (currentQuestion.correctTypes.includes(type)) {
+          btn.classList.add('correct');
+        } else if (selectedTypes.has(type)) {
+          btn.classList.add('incorrect');
+        }
+      });
+
+      answerBtn.classList.add('hidden');
+      resultArea.classList.remove('hidden');
+    }
+
+    answerBtn.addEventListener('click', onAnswerClick);
 
     renderTypeGrid();
     renderQuestion();
