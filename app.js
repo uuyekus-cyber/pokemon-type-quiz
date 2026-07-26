@@ -196,10 +196,14 @@
         const li = document.createElement('li');
         const multiplier = currentQuestion.multiplierMap[type];
         li.textContent = `${type}: ${multiplier}倍`;
-        if (currentQuestion.correctTypes.includes(type)) {
+        const isCorrectType = currentQuestion.correctTypes.includes(type);
+        const isSelected = selectedTypes.has(type);
+        if (isCorrectType && isSelected) {
           li.classList.add('is-correct-answer');
+        } else if (isCorrectType || isSelected) {
+          li.classList.add('is-wrong-answer');
         }
-        if (selectedTypes.has(type)) {
+        if (isSelected) {
           li.classList.add('was-selected');
         }
         resultList.appendChild(li);
@@ -210,9 +214,11 @@
         const type = btn.dataset.type;
         const multiplier = currentQuestion.multiplierMap[type];
         btn.querySelector('.type-multiplier').textContent = `${multiplier}倍`;
-        if (currentQuestion.correctTypes.includes(type)) {
+        const isCorrectType = currentQuestion.correctTypes.includes(type);
+        const isSelected = selectedTypes.has(type);
+        if (isCorrectType && isSelected) {
           btn.classList.add('correct');
-        } else if (selectedTypes.has(type)) {
+        } else if (isCorrectType || isSelected) {
           btn.classList.add('incorrect');
         }
       });

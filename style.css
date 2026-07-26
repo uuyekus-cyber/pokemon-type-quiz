@@ -195,6 +195,11 @@ main {
   color: #1e8449;
 }
 
+.result-list li.is-wrong-answer {
+  font-weight: bold;
+  color: #c0392b;
+}
+
 .result-list li.was-selected {
   text-decoration: underline;
 }
