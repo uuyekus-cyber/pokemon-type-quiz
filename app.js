@@ -98,10 +98,15 @@
     const resultArea = document.getElementById('result-area');
     const resultText = document.getElementById('result-text');
     const resultList = document.getElementById('result-list');
+    const nextBtn = document.getElementById('next-btn');
+    const scoreCorrectEl = document.getElementById('score-correct');
+    const scoreWrongEl = document.getElementById('score-wrong');
 
     let currentQuestion = null;
     let selectedTypes = new Set();
     let answered = false;
+    let correctCount = 0;
+    let wrongCount = 0;
 
     function renderTypeGrid() {
       typeGridEl.innerHTML = '';
@@ -151,6 +156,7 @@
       });
 
       answerBtn.classList.remove('hidden');
+      nextBtn.classList.add('hidden');
       resultArea.classList.add('hidden');
     }
 
@@ -162,6 +168,14 @@
 
       const selected = Array.from(selectedTypes);
       const isCorrect = checkAnswer(selected, currentQuestion.correctTypes);
+
+      if (isCorrect) {
+        correctCount += 1;
+        scoreCorrectEl.textContent = String(correctCount);
+      } else {
+        wrongCount += 1;
+        scoreWrongEl.textContent = String(wrongCount);
+      }
 
       resultText.textContent = isCorrect ? '正解!' : '不正解';
       resultList.innerHTML = '';
@@ -189,10 +203,12 @@
       });
 
       answerBtn.classList.add('hidden');
+      nextBtn.classList.remove('hidden');
       resultArea.classList.remove('hidden');
     }
 
     answerBtn.addEventListener('click', onAnswerClick);
+    nextBtn.addEventListener('click', renderQuestion);
 
     renderTypeGrid();
     renderQuestion();
