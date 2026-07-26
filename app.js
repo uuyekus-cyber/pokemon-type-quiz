@@ -61,9 +61,9 @@
     return result;
   }
 
-  function generateQuestion(rand) {
+  function generateQuestion(rand, forcedTypeCount) {
     const random = rand || Math.random;
-    const typeCount = random() < 0.5 ? 1 : 2;
+    const typeCount = forcedTypeCount || (random() < 0.5 ? 1 : 2);
     const defendTypes = shuffle(TYPES, random).slice(0, typeCount);
     const pattern = PATTERNS[Math.floor(random() * PATTERNS.length)];
 
@@ -101,12 +101,14 @@
     const nextBtn = document.getElementById('next-btn');
     const scoreCorrectEl = document.getElementById('score-correct');
     const scoreWrongEl = document.getElementById('score-wrong');
+    const modeRadios = document.querySelectorAll('input[name="type-count-mode"]');
 
     let currentQuestion = null;
     let selectedTypes = new Set();
     let answered = false;
     let correctCount = 0;
     let wrongCount = 0;
+    let typeCountMode = 'random';
 
     function renderTypeGrid() {
       typeGridEl.innerHTML = '';
@@ -144,7 +146,8 @@
     }
 
     function renderQuestion() {
-      currentQuestion = generateQuestion(Math.random);
+      const forcedTypeCount = typeCountMode === 'random' ? undefined : Number(typeCountMode);
+      currentQuestion = generateQuestion(Math.random, forcedTypeCount);
       selectedTypes = new Set();
       answered = false;
 
@@ -221,6 +224,14 @@
 
     answerBtn.addEventListener('click', onAnswerClick);
     nextBtn.addEventListener('click', renderQuestion);
+    modeRadios.forEach((radio) => {
+      radio.addEventListener('change', () => {
+        if (radio.checked) {
+          typeCountMode = radio.value;
+          renderQuestion();
+        }
+      });
+    });
 
     renderTypeGrid();
     renderQuestion();

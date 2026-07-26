@@ -120,6 +120,18 @@ test('generateQuestion picks 2 unique defend types when rand() first call >= 0.5
   q.defendTypes.forEach((t) => assert.ok(TYPES.includes(t)));
 });
 
+test('generateQuestion forces 1 defend type when forcedTypeCount is 1, ignoring the count-decision rand() call', () => {
+  const q = generateQuestion(makeRand(0.9), 1);
+  assert.equal(q.defendTypes.length, 1);
+  assert.ok(TYPES.includes(q.defendTypes[0]));
+});
+
+test('generateQuestion forces 2 defend types when forcedTypeCount is 2, ignoring the count-decision rand() call', () => {
+  const q = generateQuestion(makeRand(0.1), 2);
+  assert.equal(q.defendTypes.length, 2);
+  assert.notEqual(q.defendTypes[0], q.defendTypes[1]);
+});
+
 test('generateQuestion picks a pattern from PATTERNS', () => {
   const q = generateQuestion(Math.random);
   assert.ok(PATTERNS.includes(q.pattern));

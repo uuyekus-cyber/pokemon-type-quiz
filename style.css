@@ -49,6 +49,21 @@ main {
   padding: 1rem;
 }
 
+.mode-select {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.mode-select label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
 .question-area {
   text-align: center;
   margin-bottom: 1rem;
